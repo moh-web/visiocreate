@@ -68,6 +68,7 @@ function CheckoutPage() {
             <div className="co-card">
               <h5>Contact Information</h5>
               <div className="row g-3">
+                //
                 <div className="col-6"><label className="field-lbl">First Name</label><input className="vc-input" value={form.firstName} onChange={function (e) { set('firstName', e.target.value); }} required /></div>
                 <div className="col-6"><label className="field-lbl">Last Name</label><input className="vc-input" value={form.lastName} onChange={function (e) { set('lastName', e.target.value); }} required /></div>
                 <div className="col-12"><label className="field-lbl">Phone Number</label><input className="vc-input" value={form.phone} onChange={function (e) { set('phone', e.target.value); }} /></div>

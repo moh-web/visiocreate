@@ -54,6 +54,7 @@ async function login(req, res, next) {
 }
 
 // GET /api/auth/me
+// Retrieves the authenticated user's data based on the provided JWT token in the Authorization header. User must be authenticated to access this endpoint.
 async function getMe(req, res, next) {
   res.json(req.user);
 }

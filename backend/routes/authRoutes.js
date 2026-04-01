@@ -9,7 +9,7 @@ const { protect } = require('../middleware/auth');
 // GET /api/auth/me
 // Retrieves the authenticated user's data based on the provided JWT token in the Authorization header. User must be authenticated to access this endpoint.
 router.post('/register',  register);
-router.post('/login',protect,    login);
+router.post('/login',    login);
 router.get('/me',        protect, getMe);
 
 module.exports = router;

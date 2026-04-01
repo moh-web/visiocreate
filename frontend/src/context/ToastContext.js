@@ -19,9 +19,11 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div className="toast-wrap">
+        
         {toasts.map(function (t) {
           return (
             <div key={t.id} className="vc-toast">
+              
               <i className={'bi ' + (t.type === 'success' ? 'bi-check-circle' : 'bi-exclamation-circle')}></i>
               {t.message}
             </div>

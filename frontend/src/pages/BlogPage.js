@@ -29,14 +29,16 @@ function BlogPage() {
     setPage(1);
     fetchBlogs(tab, 1, false);
   }, [tab]); // eslint-disable-line
-
+// Fetch blogs based on active tab and page number. If append is true, we add to existing blogs instead of replacing them 
   async function fetchBlogs(activeTab, pg, append) {
     setLoading(true);
     try {
+      //
       const params = { page: pg, limit: LIMIT };
       if (activeTab === 'featured') params.featured = 'true';
       const { data } = await API.get('/blog', { params });
       const fetched = data.blogs || [];
+      
       if (append) setBlogs(function (prev) { return [...prev, ...fetched]; });
       else        setBlogs(fetched);
       setTotal(data.total || 0);

@@ -13,6 +13,7 @@ async function updateProfile(req, res, next) {
     allowed.forEach(k => { if (req.body[k] !== undefined) update[k] = req.body[k]; });
     if (req.file) update.avatar = '/uploads/' + req.file.filename;
     // Check if email is changing and already exists
+    // 
     const user = await User.findByIdAndUpdate(req.user._id, { $set: update }, { new: true }).select('-password');
     res.json(user);
   } catch (err) {
@@ -47,7 +48,8 @@ async function toggleWishlist(req, res, next) {
     const user = await User.findById(req.user._id);
     const pid  = req.params.productId;
     const idx  = user.wishlist.findIndex(id => id.toString() === pid);
-    if (idx > -1) user.wishlist.splice(idx, 1);
+    // If product is already in wishlist, remove it; otherwise, add it
+    if (idx !== -1) user.wishlist.splice(idx, 1);
     else          user.wishlist.push(pid);
     await user.save();
     res.json({ wishlist: user.wishlist, added: idx === -1 });

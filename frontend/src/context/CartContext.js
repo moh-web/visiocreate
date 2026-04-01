@@ -49,6 +49,7 @@ export function CartProvider({ children }) {
   function clearCart() { setCart([]); }
 
   // Derived values
+  // We calculate the total quantity of items in the cart (cartCount) and the subtotal price (subtotal) by iterating over the cart items. For each item, we add its quantity to cartCount and its price multiplied by quantity to subtotal. These values are then provided in the context for use in components like CartPage and CheckoutPage.
   let cartCount = 0;
   let subtotal  = 0;
   for (let i = 0; i < cart.length; i++) {

@@ -19,7 +19,9 @@ import MyAccountPage     from './pages/MyAccountPage';
 
 // Scroll to top on every route change
 function ScrollTop() {
+  // useLocation hook gives us the current pathname, and we run an effect whenever it changes to scroll to top
   const { pathname } = useLocation();
+  // Whenever the pathname changes, we scroll to the top of the page. This ensures that when users navigate to a new page, they start at the top instead of staying at the same scroll position.
   useEffect(function () { window.scrollTo(0, 0); }, [pathname]);
   return null;
 }

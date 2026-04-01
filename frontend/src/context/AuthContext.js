@@ -8,6 +8,7 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
   // Load user from localStorage if available
   const saved      = localStorage.getItem('vc_user');
+  
   const [user, setUser]       = useState(saved ? JSON.parse(saved) : null);
   const [loading, setLoading] = useState(false);
 
@@ -23,8 +24,10 @@ export function AuthProvider({ children }) {
       const { data } = await API.post('/auth/login', { email, password });
       saveUser(data);
       // data should contain user info and token
+    // If successful, user state is updated and stored in localStorage
       return { success: true };
     } catch (err) {
+      console.log('Login error:', err);
       return { success: false, message: err.response?.data?.message || 'Login failed' };
     } finally { setLoading(false); }
   }

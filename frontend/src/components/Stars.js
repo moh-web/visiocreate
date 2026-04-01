@@ -7,6 +7,7 @@ function Stars({ rating, size }) {
   const stars   = [];
   for (let i = 1; i <= 5; i++) {
     stars.push(
+      //
       <i key={i} className={'bi ' + (i <= rounded ? 'bi-star-fill' : 'bi-star')}
          style={size === 'lg' ? { fontSize: 16 } : {}}></i>
     );

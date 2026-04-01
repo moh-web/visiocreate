@@ -8,6 +8,7 @@ import ProductCard from '../components/ProductCard';
 import Newsletter from '../components/Newsletter';
 
 const SLIDES = [
+  // These are just placeholders. In a real app, you'd fetch these from the backend or a CMS.
   { title: 'Transform Your Space, Elevate Your Life', desc: 'VisioCreate is a gift & decorations store based in HCMC, Vietnam. Est since 2019.', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80' },
   { title: 'Discover Modern Living Designs',          desc: 'Handpicked furniture and decor for every room in your home.',                       img: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=1200&q=80' },
   { title: 'New Arrivals Every Week',                 desc: 'Fresh styles and seasonal collections updated regularly.',                          img: 'https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=1200&q=80' },
@@ -17,6 +18,7 @@ const CATS = [
   { label: 'Living Room', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80', large: true, q: 'Living+Room' },
   { label: 'Bedroom',     img: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?w=400&q=80', large: false, q: 'Bedroom' },
   { label: 'Kitchen',     img: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80', large: false, q: 'Kitchen' },
+ 
 ];
 
 function HomePage() {
@@ -27,16 +29,19 @@ function HomePage() {
   const [loading, setLoading]       = useState(true);
 
   // Auto-advance slider
+  //
   useEffect(function () {
+    
     const t = setInterval(function () {
       setSlide(function (p) { return (p + 1) % SLIDES.length; });
     }, 5000);
     return function () { clearInterval(t); };
   }, []);
-
+// Load new arrivals and latest blogs on mount
   useEffect(function () {
     async function load() {
       try {
+        
         const [pr, br] = await Promise.allSettled([
           API.get('/products/new-arrivals'),
           API.get('/blog', { params: { limit: 3 } }),
@@ -86,11 +91,16 @@ function HomePage() {
         <div className="cat-grid">
           {CATS.map(function (cat) {
             return (
+              // Each category card navigates to the shop page with a category filter when clicked
+              
               <div key={cat.label} className={'cat-card' + (cat.large ? ' large' : '')}
+              
                 onClick={function () { navigate('/shop?category=' + cat.q); }}>
                 <img src={cat.img} alt={cat.label} />
                 <h3>{cat.label}</h3>
+                
                 <Link to={'/shop?category=' + cat.q}
+                //
                   onClick={function (e) { e.stopPropagation(); }}>
                   Shop Now →
                 </Link>
@@ -107,6 +117,7 @@ function HomePage() {
 
         {loading ? (
           <div className="row g-3">
+            //
             {[1,2,3,4,5].map(function (i) {
               return (
                 <div key={i} className="col-6 col-md-4 col-lg">
